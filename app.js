@@ -708,5 +708,10 @@
 
   // Közvetlen énekhivatkozás: …/iranytu/?enek=746 rögtön az éneket nyitja meg (szöveg + kíséret)
   var enekLink = /[?&]enek=0*(\d{1,3})(?!\d)/.exec(location.search);
-  if (enekLink && window.Enekek) Enekek.open(enekLink[1], LANG);
+  if (enekLink && window.Enekek) {
+    Enekek.open(enekLink[1], LANG);
+    // Számláló: melyik ének linkjét nyitották meg
+    var enekCim = ((window.IRANYTU_ENEK || {}).t || {})[enekLink[1]];
+    gc("enek-link/" + enekLink[1], enekLink[1] + ". " + (enekCim || "ének") + " – megnyitás linkről");
+  }
 })();
